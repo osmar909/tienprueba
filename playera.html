@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK STYLE - Nuevos Productos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            min-height: 100vh;
+        }
+
+        /* Header y Navegación */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            background-color: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            position: relative;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background-color: #fff;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 80%;
+        }
+
+        nav ul li a:hover {
+            color: #e6e6e6;
+        }
+
+        /* Icono del carrito */
+        .cart-icon {
+            position: relative;
+            margin-left: 30px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #fff;
+            color: #000;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Sección Hero con Carrusel */
+        .hero {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        /* Slides con imágenes/colores */
+        .slide1 {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide2 {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide3 {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1558769132-cb1f458a43be?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-content {
+            text-align: center;
+            z-index: 10;
+            width: 80%;
+            max-width: 900px;
+            padding: 40px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .carousel-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .carousel-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #e6e6e6;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 18px;
+            z-index: 10;
+        }
+
+        .carousel-control {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .carousel-control.active {
+            background-color: #fff;
+            border-color: #fff;
+        }
+
+        /* Sección de productos */
+        .products-section {
+            padding: 0 60px 100px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 70px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 2px;
+            background-color: #fff;
+            margin: 20px auto;
+        }
+
+        /* Grid de productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: #111;
+            border: 1px solid #2a2a2a;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #fff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-image-container {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+            background-color: #1a1a1a;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #000;
+            color: #fff;
+            padding: 8px 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 2;
+            border: 1px solid #fff;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.9) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 35px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .product-details {
+            margin-bottom: 20px;
+        }
+
+        .product-fit {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            color: #aaa;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .product-color {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .product-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .product-btn {
+            flex: 1;
+            display: inline-block;
+            background-color: transparent;
+            color: #fff;
+            padding: 15px 25px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            border-radius: 0;
+            transition: all 0.3s;
+            border: 1px solid #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .product-btn:hover::before {
+            left: 0;
+        }
+
+        .product-btn:hover {
+            color: #000;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 50px 60px;
+            text-align: center;
+            border-top: 1px solid #222;
+            margin-top: 80px;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background-color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid #444;
+            font-size: 18px;
+        }
+
+        .social-icon:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        /* Modal para producto */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #111;
+            padding: 50px;
+            border-radius: 0;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            border: 1px solid #333;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            color: #ccc;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Carrito flotante */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background-color: #111;
+            border-left: 1px solid #2a2a2a;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .cart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .cart-item-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-info p {
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .cart-item-price {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 20px 0;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 0;
+            color: #888;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+
+                /* Modal para contacto */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #111;
+            padding: 50px;
+            border-radius: 0;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            border: 1px solid #333;
+            max-height: 80vh;      /* o puedes usar 90vh si prefieres más altura */
+            overflow-y: auto;      /* permite desplazamiento vertical */
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            color: #ccc;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 25px;
+            background-color: transparent;
+            border: 1px solid #444;
+            border-radius: 0;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .contact-form textarea {
+            height: 160px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 18px;
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .contact-form button:hover::before {
+            left: 0;
+        }
+
+        .contact-form button:hover {
+            color: #000;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .carousel-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            header {
+                padding: 20px 40px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 25px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .products-section {
+                padding: 0 40px 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 2rem;
+            }
+            
+            .carousel-content p {
+                font-size: 1.1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .product-name {
+                font-size: 1.6rem;
+            }
+            
+            footer {
+                padding: 40px 30px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .carousel-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .product-btn {
+                padding: 12px 20px;
+                font-size: 11px;
+            }
+            
+            header, .hero, .products-section, footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .product-name {
+                font-size: 1.5rem;
+            }
+            
+            .product-image-container {
+                height: 350px;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-card {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <a href="index.html" class="logo">BLACK STYLE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="hoddie.html">HOODIE</a></li>
+                <li><a href="playera.html">PLAYERA</a></li>
+                <li><a href="pantalon.html">PANTALÓN</a></li>
+                <li><a href="#" id="contacto-btn">CONTACTO</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" id="cart-icon">
+            <i class="fas fa-shopping-bag" style="font-size: 24px; cursor: pointer;"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Sección Hero con Carrusel -->
+    <section class="hero">
+        <div class="carousel" id="carousel">
+            <!-- Slide 1 -->
+            <div class="carousel-slide slide1 active">
+                <div class="carousel-content">
+                    <h1>NUEVA COLECCIÓN TÁCTICA</h1>
+                    <p>Descubre nuestra última línea de ropa táctica diseñada para el estilo urbano contemporáneo. Combinando funcionalidad y elegancia en cada prenda.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="carousel-slide slide2">
+                <div class="carousel-content">
+                    <h1>DISEÑO Y FUNCIONALIDAD</h1>
+                    <p>Innovación en cada detalle. Materiales de alta calidad que ofrecen durabilidad y confort en cualquier situación.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="carousel-slide slide3">
+                <div class="carousel-content">
+                    <h1>ESTILO URBANO</h1>
+                    <p>Para quienes buscan expresar su individualidad a través de prendas sofisticadas y versátiles.</p>
+                </div>
+            </div>
+            
+            <!-- Controles del carrusel -->
+            <div class="carousel-controls">
+                <div class="carousel-control active" data-slide="0"></div>
+                <div class="carousel-control" data-slide="1"></div>
+                <div class="carousel-control" data-slide="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de productos -->
+    <section class="products-section">
+        <h2 class="section-title">NUEVOS PRODUCTOS</h2>
+        
+        <div class="products-grid">
+            <!-- Producto 1 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="new-badge">NUEVO</div>
+                    <div class="product-image" style="background: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%);"></div>
+                    <div class="product-overlay">
+                        <div class="product-buttons">
+                            <button class="product-btn btn-primary" data-product="tactical-shorts-black" data-action="buy">COMPRAR</button>
+                            <button class="product-btn" data-product="tactical-shorts-black" data-action="details">DETALLES</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Tactical 6' Shorts</h3>
+                    <div class="product-details">
+                        <div class="product-fit">Slim Fit</div>
+                        <div class="product-color">Black</div>
+                    </div>
+                    <div class="product-price">$100 MXN</div>
+                </div>
+            </div>
+            
+            <!-- Producto 2 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="new-badge">NUEVO</div>
+                    <div class="product-image" style="background: linear-gradient(135deg, #111 0%, #333 100%);"></div>
+                    <div class="product-overlay">
+                        <div class="product-buttons">
+                            <button class="product-btn btn-primary" data-product="tactical-joggers" data-action="buy">COMPRAR</button>
+                            <button class="product-btn" data-product="tactical-joggers" data-action="details">DETALLES</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Tactical Joggers</h3>
+                    <div class="product-details">
+                        <div class="product-fit">Slim Fit</div>
+                        <div class="product-color">Black</div>
+                    </div>
+                    <div class="product-price">$100 MXN</div>
+                </div>
+            </div>
+            
+            <!-- Producto 3 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="new-badge">NUEVO</div>
+                    <div class="product-image" style="background: linear-gradient(135deg, #3a2c24 0%, #5d4b3a 100%);"></div>
+                    <div class="product-overlay">
+                        <div class="product-buttons">
+                            <button class="product-btn btn-primary" data-product="tactical-shorts-brown" data-action="buy">COMPRAR</button>
+                            <button class="product-btn" data-product="tactical-shorts-brown" data-action="details">DETALLES</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Tactical 6' Shorts</h3>
+                    <div class="product-details">
+                        <div class="product-fit">Slim Fit</div>
+                        <div class="product-color">Linen Brown</div>
+                    </div>
+                    <div class="product-price">$100 MXN</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="footer-title">BLACK STYLE</h3>
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/16kktMJXVQ/?mibextid=wwXIfr" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+         <a href="https://www.tiktok.com/@black_with_styles?is_from_webapp=1&sender_device=pc" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p class="copyright">© 2023 BLACK STYLE. TODOS LOS DERECHOS RESERVADOS.</p>
+    </footer>
+
+    <!-- Sidebar del Carrito -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">TU CARRITO</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Los items del carrito se añaden aquí dinámicamente -->
+        </div>
+        <div class="cart-total">
+            <span>TOTAL:</span>
+            <span id="cart-total">$0</span>
+        </div>
+        <button class="whatsapp-btn" id="whatsapp-checkout">
+            <i class="fab fa-whatsapp"></i> FINALIZAR COMPRA POR WHATSAPP
+        </button>
+    </div>
+
+    <!-- Modal de producto -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal">&times;</button>
+            <h2 class="modal-title" id="modal-product-title">Tactical 6' Shorts</h2>
+            
+            <div id="modal-product-content">
+                <!-- El contenido se llena dinámicamente con JavaScript -->
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="product-btn btn-primary" id="modal-add-cart" style="flex: 1;">AÑADIR AL CARRITO</button>
+                <button class="product-btn" id="modal-close-btn" style="flex: 1;">CONTINUAR COMPRANDO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Contacto -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-contact-modal">&times;</button>
+            <h2 class="modal-title">CONTACTO</h2>
+            <form class="contact-form" id="contact-form">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="text" placeholder="Asunto" required>
+                <textarea placeholder="Su mensaje..." required></textarea>
+                <button type="submit" class="product-btn btn-primary">Enviar Mensaje</button>
+            </form>
+        </div>
+    </div>
+
+  <script>
+    // ============================================
+    // CARRITO DE COMPRAS
+    // ============================================
+    
+    let cart = JSON.parse(localStorage.getItem('blackStyleCart')) || [];
+    let selectedProduct = null;
+    let selectedSize = null;
+
+    // Actualizar contador del carrito
+    function updateCartCount() {
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        document.getElementById('cart-count').textContent = count;
+        localStorage.setItem('blackStyleCart', JSON.stringify(cart));
+    }
+
+    // Actualizar sidebar del carrito
+    function updateCartSidebar() {
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        
+        if (cart.length === 0) {
+            cartItems.innerHTML = '<div class="cart-empty">Tu carrito está vacío</div>';
+            cartTotal.textContent = '$0 MXN';  // MODIFICADO: Agregado MXN
+            return;
+        }
+        
+        let itemsHTML = '';
+        let total = 0;
+        
+        cart.forEach((item, index) => {
+            const itemTotal = parseFloat(item.price.replace('$', '').replace(' MXN', '')) * item.quantity;  // MODIFICADO: Agregado .replace(' MXN', '')
+            total += itemTotal;
+            
+            itemsHTML += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>Talla: ${item.size} | Cantidad: ${item.quantity}</p>
+                    </div>
+                    <div class="cart-item-price">${item.price}</div>
+                    <button class="remove-item" data-index="${index}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+        });
+        
+        cartItems.innerHTML = itemsHTML;
+        cartTotal.textContent = `$${total.toFixed(2)} MXN`;  // MODIFICADO: Agregado MXN
+        
+        // Agregar eventos a los botones de eliminar
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const index = parseInt(this.dataset.index);
+                cart.splice(index, 1);
+                updateCartCount();
+                updateCartSidebar();
+            });
+        });
+    }
+
+    // Añadir producto al carrito
+    function addToCart(product, size) {
+        if (!size) {
+            alert('Por favor, selecciona una talla');
+            return false;
+        }
+        
+        const existingItem = cart.find(item => 
+            item.id === product.id && item.size === size
+        );
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                size: size,
+                quantity: 1
+            });
+        }
+        
+        updateCartCount();
+        updateCartSidebar();
+        return true;
+    }
+
+    // ============================================
+    // CARRUSEL
+    // ============================================
+    
+    const slides = document.querySelectorAll('.carousel-slide');
+    const controls = document.querySelectorAll('.carousel-control');
+    let currentSlide = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        
+        slides.forEach(slide => slide.classList.remove('active'));
+        controls.forEach(control => control.classList.remove('active'));
+        
+        slides[index].classList.add('active');
+        controls[index].classList.add('active');
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function startSlideInterval() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    // Configurar controles del carrusel
+    controls.forEach((control, index) => {
+        control.addEventListener('click', () => {
+            showSlide(index);
+            startSlideInterval();
+        });
+    });
+
+    // Iniciar carrusel
+    document.addEventListener('DOMContentLoaded', () => {
+        showSlide(0);
+        startSlideInterval();
+        
+        const carousel = document.querySelector('.carousel');
+        if (carousel) {
+            carousel.addEventListener('mouseenter', () => clearInterval(slideInterval));
+            carousel.addEventListener('mouseleave', startSlideInterval);
+        }
+    });
+
+    // ============================================
+    // DATOS DE PRODUCTOS
+    // ============================================
+    
+    const products = {
+        'tactical-shorts-black': {
+            id: 'tactical-shorts-black',
+            name: 'Tactical 6\' Shorts - Black',
+            price: '$1,150 MXN',  // MODIFICADO: Agregado MXN
+            description: 'Shorts tácticos de 6 pulgadas diseñados para máxima movilidad y estilo. Fabricados con tejido técnico resistente al agua y de secado rápido.',
+            details: [
+                'Tejido técnico 4-way stretch',
+                'Resistente al agua',
+                'Secado rápido',
+                '4 bolsillos funcionales',
+                'Cintura elástica con ajuste de cordón',
+                'Costuras reforzadas'
+            ],
+            sizes: ['XS', 'S', 'M', 'L', 'XL'],
+            colors: ['Black']
+        },
+        'tactical-joggers': {
+            id: 'tactical-joggers',
+            name: 'Tactical Joggers - Black',
+            price: '$1,595 MXN',  // MODIFICADO: Agregado MXN
+            description: 'Joggers tácticos con diseño slim fit. Perfectos para entrenamiento, actividades al aire libre o uso diario con estilo urbano.',
+            details: [
+                'Tejido técnico con stretch',
+                'Resistente a la abrasión',
+                'Bolsillos laterales con cremallera',
+                'Ajuste de tobillo con cremallera',
+                'Cintura elástica con cordón',
+                'Reflectivos discretos'
+            ],
+            sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+            colors: ['Black']
+        },
+        'tactical-shorts-brown': {
+            id: 'tactical-shorts-brown',
+            name: 'Tactical 6\' Shorts - Linen Brown',
+            price: '$1,150 MXN',  // MODIFICADO: Agregado MXN
+            description: 'Shorts tácticos en color Linen Brown. Combina funcionalidad táctica con un estilo contemporáneo y versátil.',
+            details: [
+                'Color Linen Brown exclusivo',
+                'Tejido técnico ligero',
+                'Protección UV 50+',
+                'Bolsillos multifuncionales',
+                'Cierre de velcro lateral',
+                'Material transpirable'
+            ],
+            sizes: ['XS', 'S', 'M', 'L', 'XL'],
+            colors: ['Linen Brown']
+        }
+    };
+
+    // ============================================
+    // MODAL DE PRODUCTO
+    // ============================================
+    
+    const productModal = document.getElementById('product-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalTitle = document.getElementById('modal-product-title');
+    const modalContent = document.getElementById('modal-product-content');
+    const modalAddCartBtn = document.getElementById('modal-add-cart');
+    
+
+    // Función para abrir modal de producto
+    function openProductModal(productId, action = 'details') {
+        const product = products[productId];
+        if (!product) return;
+        
+        selectedProduct = product;
+        selectedSize = null;
+        
+        modalTitle.textContent = product.name;
+        
+        // Generar contenido del modal
+        modalContent.innerHTML = `
+            <div style="margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <div style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 600;">${product.price}</div>
+                </div>
+                
+                <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; color: #ccc;">${product.description}</p>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="font-family: 'Montserrat', sans-serif; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">CARACTERÍSTICAS:</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        ${product.details.map(detail => 
+                            `<li style="padding: 5px 0; color: #aaa; display: flex; align-items: center;">
+                                <i class="fas fa-check" style="color: #fff; margin-right: 10px; font-size: 12px;"></i>${detail}
+                            </li>`
+                        ).join('')}
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="font-family: 'Montserrat', sans-serif; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">SELECCIONA TU TALLA:</h4>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        ${product.sizes.map(size => 
+                            `<button class="size-btn" data-size="${size}" style="padding: 8px 15px; background-color: transparent; border: 1px solid #444; color: #fff; cursor: pointer; transition: all 0.3s;">${size}</button>`
+                        ).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        productModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        // Agregar funcionalidad a botones de talla
+        const sizeButtons = modalContent.querySelectorAll('.size-btn');
+        sizeButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                sizeButtons.forEach(b => {
+                    b.style.backgroundColor = 'transparent';
+                    b.style.color = '#fff';
+                    b.style.borderColor = '#444';
+                });
+                
+                this.style.backgroundColor = '#fff';
+                this.style.color = '#000';
+                this.style.borderColor = '#fff';
+                selectedSize = this.dataset.size;
+            });
+            
+            // Seleccionar primera talla por defecto
+            if (btn.dataset.size === 'M') {
+                btn.click();
+            }
+        });
+        
+        // Cambiar texto del botón según la acción
+        if (action === 'buy') {
+            modalAddCartBtn.textContent = 'COMPRAR AHORA';
+        } else {
+            modalAddCartBtn.textContent = 'AÑADIR AL CARRITO';
+        }
+    }
+
+    // Cerrar modal de producto
+    function closeProductModal() {
+        productModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Event listeners para cerrar modal
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeProductModal);
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProductModal);
+    
+    // Cerrar modal al hacer clic fuera
+    window.addEventListener('click', function(e) {
+        if (e.target === productModal) {
+            closeProductModal();
+        }
+    });
+
+    // Event listener para añadir al carrito/comprar
+    if (modalAddCartBtn) {
+        modalAddCartBtn.addEventListener('click', function() {
+            if (!selectedSize) {
+                alert('Por favor, selecciona una talla');
+                return;
+            }
+            
+            if (this.textContent.includes('COMPRAR AHORA')) {
+                // Comprar directamente (redirigir a WhatsApp)
+                if (addToCart(selectedProduct, selectedSize)) {
+                    closeProductModal();
+                    setTimeout(() => {
+                        document.getElementById('whatsapp-checkout').click();
+                    }, 300);
+                }
+            } else {
+                // Solo añadir al carrito
+                if (addToCart(selectedProduct, selectedSize)) {
+                    alert('¡Producto añadido al carrito!');
+                    closeProductModal();
+                }
+            }
+        });
+    }
+
+    // ============================================
+    // FUNCIONALIDAD PARA LOS BOTONES DE PRODUCTO
+    // ============================================
+    
+    document.querySelectorAll('.product-btn[data-product]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const productId = this.dataset.product;
+            const action = this.dataset.action;
+            
+            if (action === 'details') {
+                openProductModal(productId, 'details');
+            } else if (action === 'buy') {
+                openProductModal(productId, 'buy');
+            }
+        });
+    });
+
+    // ============================================
+    // CARRITO SIDEBAR
+    // ============================================
+    
+    const cartIcon = document.getElementById('cart-icon');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const closeCartBtn = document.getElementById('close-cart');
+
+    // Abrir/cerrar carrito
+    if (cartIcon) {
+        cartIcon.addEventListener('click', () => {
+            cartSidebar.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    if (closeCartBtn) {
+        closeCartBtn.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+    }
+
+    // ============================================
+    // WHATSAPP INTEGRATION
+    // ============================================
+    
+    const whatsappBtn = document.getElementById('whatsapp-checkout');
+    
+    if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            // Número de WhatsApp (cambia este número por el tuyo)
+            const phoneNumber = '5572046138'; // Ejemplo: +52 1 123 456 7890
+            
+            // Construir mensaje
+            let message = '¡Hola! Me gustaría hacer un pedido:\n\n';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = parseFloat(item.price.replace('$', '').replace(' MXN', '')) * item.quantity;  // MODIFICADO: Agregado .replace(' MXN', '')
+                total += itemTotal;
+                message += `• ${item.name} - Talla: ${item.size} - Cantidad: ${item.quantity} - ${item.price}\n`;
+            });
+            
+            message += `\nTotal: $${total.toFixed(2)} MXN\n\n`;  // MODIFICADO: Agregado MXN
+            message += 'Información de envío:\n';
+            message += 'Nombre: [Tu nombre]\n';
+            message += 'Dirección: \n';
+            message += 'Teléfono:\n\n';
+            message += 'Metodo de pago: \n\n';
+            message += 'Por favor, confírmame disponibilidad y tiempo de entrega. ¡Gracias!';
+            
+            // Codificar mensaje para URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Crear enlace de WhatsApp
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Abrir WhatsApp en nueva pestaña
+            window.open(whatsappURL, '_blank');
+            
+            // Opcional: vaciar carrito después de enviar
+            // cart = [];
+            // updateCartCount();
+            // updateCartSidebar();
+            // cartSidebar.classList.remove('active');
+        });
+    }
+
+    // ============================================
+    // MODAL DE CONTACTO
+    // ============================================
+    
+    const contactBtn = document.getElementById('contacto-btn');
+    const contactModal = document.getElementById('contact-modal');
+    const closeContactModal = document.getElementById('close-contact-modal');
+
+    if (contactBtn) {
+        contactBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            contactModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    if (closeContactModal) {
+        closeContactModal.addEventListener('click', function() {
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+    }
+
+    // Cerrar modal de contacto al hacer clic fuera
+    window.addEventListener('click', function(e) {
+        if (e.target === contactModal) {
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    // ============================================
+    // FORMULARIO DE CONTACTO
+    // ============================================
+    
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener valores del formulario
+            const nombre = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Mostrar mensaje de confirmación
+            alert(`¡Gracias ${nombre}! Hemos recibido tu mensaje. Te contactaremos al correo ${email} en breve.`);
+            
+            // Cerrar modal
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Resetear formulario
+            this.reset();
+        });
+    }
+
+    // ============================================
+    // INICIALIZACIÓN
+    // ============================================
+    
+    window.addEventListener('load', function() {
+        console.log('BLACK STYLE - Página de productos cargada correctamente');
+        updateCartCount();
+        updateCartSidebar();
+        
+        // Cerrar sidebar del carrito al hacer clic fuera
+        window.addEventListener('click', function(e) {
+            if (!cartSidebar.contains(e.target) && 
+                !cartIcon.contains(e.target) && 
+                e.target !== cartIcon && 
+                cartSidebar.classList.contains('active')) {
+                cartSidebar.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    });
+
+    // ============================================
+    // ANIMACIONES AL SCROLL
+    // ============================================
+    
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observar tarjetas de producto
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+</script>

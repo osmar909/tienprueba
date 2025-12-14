@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK STYLE - Ofertas Especiales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        /* Header y Navegación */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            background-color: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            position: relative;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background-color: #fff;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 80%;
+        }
+
+        nav ul li a:hover {
+            color: #e6e6e6;
+        }
+
+        nav ul li a.active {
+            color: #ff4444;
+            font-weight: 600;
+        }
+
+        nav ul li a.active::before {
+            width: 80%;
+            background-color: #ff4444;
+        }
+
+        /* Sección Hero de Ofertas */
+        .ofertas-hero {
+            position: relative;
+            height: 50vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .ofertas-hero-content {
+            max-width: 800px;
+            padding: 0 30px;
+        }
+
+        .ofertas-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            line-height: 1.2;
+            color: #ff4444;
+        }
+
+        .ofertas-hero p {
+            font-size: 1.4rem;
+            color: #e6e6e6;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Sección de productos */
+        .ofertas-section {
+            padding: 0 60px 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background-color: #ff4444;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #aaa;
+            max-width: 700px;
+            margin: 40px auto 0;
+            line-height: 1.8;
+        }
+
+        /* Contenedor de productos en grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta de producto */
+        .product-card {
+            background-color: #111;
+            border: 1px solid #222;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff4444;
+            box-shadow: 0 15px 30px rgba(255, 68, 68, 0.1);
+        }
+
+        .product-image {
+            height: 400px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff4444;
+            color: #fff;
+            padding: 8px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .quick-view-btn {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 15px 35px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-view-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .quick-view-btn:hover::before {
+            left: 0;
+        }
+
+        .quick-view-btn:hover {
+            color: #000;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-category {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .product-price-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .product-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #ff4444;
+        }
+
+        .product-original-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            color: #888;
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+
+        .product-discount {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #ff4444;
+            background-color: rgba(255, 68, 68, 0.1);
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+
+        .product-btn {
+            display: inline-block;
+            width: 100%;
+            background-color: transparent;
+            color: #fff;
+            padding: 15px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            border-radius: 0;
+            transition: all 0.3s;
+            border: 1px solid #ff4444;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #ff4444;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .product-btn:hover::before {
+            left: 0;
+        }
+
+        .product-btn:hover {
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 50px 60px;
+            text-align: center;
+            border-top: 1px solid #222;
+            margin-top: 100px;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background-color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid #444;
+            font-size: 18px;
+        }
+
+        .social-icon:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        /* Modal para productos */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #111;
+            padding: 50px;
+            border-radius: 0;
+            width: 90%;
+            max-width: 900px;
+            position: relative;
+            border: 1px solid #ff4444;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            z-index: 2;
+        }
+
+        .modal-close:hover {
+            color: #ff4444;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff4444;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .ofertas-hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            header {
+                padding: 20px 40px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 25px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .ofertas-hero {
+                height: 40vh;
+            }
+            
+            .ofertas-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .ofertas-section {
+                padding: 0 40px 80px;
+            }
+        }
+         .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #111;
+            padding: 50px;
+            border-radius: 0;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            border: 1px solid #333;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            color: #ccc;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 25px;
+            background-color: transparent;
+            border: 1px solid #444;
+            border-radius: 0;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .contact-form textarea {
+            height: 160px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 18px;
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .contact-form button:hover::before {
+            left: 0;
+        }
+
+        .contact-form button:hover {
+            color: #000;
+        }
+
+
+        @media (max-width: 768px) {
+            .ofertas-hero h1 {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .ofertas-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            footer {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .ofertas-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            header, .ofertas-section, footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <a href="index.html" class="logo">BLACK STYLE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="ofertas.html" class="active">OFERTAS</a></li>
+                <li><a href="nueva.html">NUEVAS</a></li>
+                <li><a href="proximos.html">PRÓXIMOS</a></li>
+                <li><a href="#" id="contacto-btn">CONTACTO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección Hero de Ofertas -->
+    <section class="ofertas-hero">
+        <div class="ofertas-hero-content">
+            <h1>OFERTAS ESPECIALES</h1>
+            <p>Descubre nuestras mejores ofertas con descuentos exclusivos en productos seleccionados.</p>
+        </div>
+    </section>
+
+    <!-- Sección de productos en oferta -->
+    <section class="ofertas-section">
+        <div class="section-header">
+            <h2 class="section-title">PRODUCTOS EN OFERTA</h2>
+            <p class="section-subtitle">Aprovecha nuestros mejores descuentos en productos seleccionados.</p>
+        </div>
+        
+        <!-- Contenedor de productos -->
+        <div class="products-grid" id="products-container">
+            <!-- Los productos se cargarán dinámicamente -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="footer-title">RED SOCIAL</h3>
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/16kktMJXVQ/?mibextid=wwXIfr" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.tiktok.com/@black_with_styles?is_from_webapp=1&sender_device=pc" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p class="copyright">© 2023 BLACK STYLE. TODOS LOS DERECHOS RESERVADOS.</p>
+    </footer>
+
+    <!-- Modal de producto -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-product-modal">&times;</button>
+            <div id="modal-product-content">
+                <!-- Contenido dinámico del producto -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Contacto -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal">&times;</button>
+            <h2 class="modal-title">CONTACTO</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="text" placeholder="Asunto" required>
+                <textarea placeholder="Su mensaje..." required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Datos de productos en oferta
+        const ofertasProducts = [
+            {
+                id: 1,
+                name: "Hoodie Elegante Negra",
+                category: "Hoddie",
+                description: "Hoodie de algodón premium egipcio con descuento especial. Perfecta para ocasiones casuales y eventos semiformales.",
+                price: 89.99,
+                originalPrice: 119.99,
+                discount: "25%",
+                badge: "OFERTA",
+                image: "sudadero.png",
+                color: "Negro",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                material: "Algodón premium egipcio"
+            },
+            {
+                id: 2,
+                name: "Playera Básica Minimal",
+                category: "Playera",
+                description: "Playera 100% algodón peinado en oferta por tiempo limitado. Diseño atemporal y versátil.",
+                price: 24.99,
+                originalPrice: 34.99,
+                discount: "30%",
+                badge: "OFERTA",
+                image: "playera.png",
+                color: "Negro",
+                sizes: ["S", "M", "L", "XL"],
+                material: "Algodón peinado 100%"
+            },
+            {
+                id: 3,
+                name: "Pantalón Cargo Urbano",
+                category: "Pants",
+                description: "Pantalón técnico con elasticidad integrada en oferta flash. Combina estilo y funcionalidad.",
+                price: 59.99,
+                originalPrice: 79.99,
+                discount: "25%",
+                badge: "OFERTA",
+                image: "pantalon.png",
+                color: "Negro",
+                sizes: ["28", "30", "32", "34", "36"],
+                material: "Tejido técnico con elastano"
+            },
+            {
+                id: 4,
+                name: "Chamarra de Cuero Genuino",
+                category: "Chamarra",
+                description: "Chamarra de cuero genuino con descuento exclusivo. Forro interior de seda.",
+                price: 199.99,
+                originalPrice: 249.99,
+                discount: "20%",
+                badge: "OFERTA",
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Negro",
+                sizes: ["S", "M", "L", "XL"],
+                material: "Cuero genuino"
+            },
+            {
+                id: 5,
+                name: "Sudadera Oversized",
+                category: "Hoddie",
+                description: "Sudadera oversized con corte moderno y tejido de alta calidad.",
+                price: 69.99,
+                originalPrice: 89.99,
+                discount: "22%",
+                badge: "OFERTA",
+                image: "https://images.unsplash.com/photo-1578762413100-d1d5b06d1564?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Gris oscuro",
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                material: "Algodón y poliéster"
+            },
+            {
+                id: 6,
+                name: "Jeans Slim Fit",
+                category: "Pants",
+                description: "Jeans slim fit con stretch para mayor comodidad y movimiento.",
+                price: 49.99,
+                originalPrice: 69.99,
+                discount: "29%",
+                badge: "OFERTA",
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Azul oscuro",
+                sizes: ["28", "30", "32", "34", "36", "38"],
+                material: "Denim con elastano"
+            }
+        ];
+
+        // Cargar productos en el grid
+        function loadProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            ofertasProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                container.innerHTML += productCard;
+            });
+
+            // Agregar eventos a los botones
+            document.querySelectorAll('.quick-view-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productId = this.getAttribute('data-product-id');
+                    showProductModal(productId);
+                });
+            });
+
+            document.querySelectorAll('.product-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productId = this.getAttribute('data-product-id');
+                    showProductModal(productId);
+                });
+            });
+        }
+
+        // Crear tarjeta de producto
+        function createProductCard(product) {
+            const discountPercentage = product.discount;
+            
+            return `
+                <div class="product-card" data-product-id="${product.id}">
+                    <div class="product-image" style="background-image: url('${product.image}')">
+                        <div class="product-badge">${product.discount} OFF</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn" data-product-id="${product.id}">VISTA RÁPIDA</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price-container">
+                            <span class="product-price">$${product.price}</span>
+                            <span class="product-original-price">$${product.originalPrice}</span>
+                            <span class="product-discount">-${product.discount}</span>
+                        </div>
+                        <button class="product-btn" data-product-id="${product.id}">
+                            VER DETALLES
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Mostrar modal de producto
+        function showProductModal(productId) {
+            const product = ofertasProducts.find(p => p.id == productId);
+            
+            if (!product) return;
+
+            const modalContent = document.getElementById('modal-product-content');
+            const discountAmount = product.originalPrice - product.price;
+            
+            modalContent.innerHTML = `
+                <h2 class="modal-title">${product.name}</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                    <div style="height: 400px; background-image: url('${product.image}'); background-size: cover; background-position: center; border: 1px solid #333;"></div>
+                    <div>
+                        <div style="margin-bottom: 20px;">
+                            <span class="product-badge" style="position: relative; top: 0; right: 0;">${product.discount} OFF</span>
+                        </div>
+                        <p style="font-size: 1.2rem; margin-bottom: 20px; line-height: 1.6; color: #ccc;">${product.description}</p>
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <span style="font-size: 2rem; font-weight: 700; color: #ff4444;">$${product.price}</span>
+                            <span style="font-size: 1.5rem; color: #888; text-decoration: line-through;">$${product.originalPrice}</span>
+                            <span style="color: #ff4444; font-weight: 600;">Ahorras $${discountAmount.toFixed(2)}</span>
+                        </div>
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-family: 'Montserrat', sans-serif; margin-bottom: 10px; color: #fff;">Color:</h4>
+                            <p style="color: #ccc;">${product.color}</p>
+                        </div>
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-family: 'Montserrat', sans-serif; margin-bottom: 10px; color: #fff;">Tallas disponibles:</h4>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                ${product.sizes.map(size => `
+                                    <button style="
+                                        padding: 8px 15px;
+                                        background: transparent;
+                                        border: 1px solid #444;
+                                        color: #fff;
+                                        cursor: pointer;
+                                        transition: all 0.3s;
+                                        min-width: 50px;
+                                    " onmouseover="this.style.borderColor='#ff4444'" 
+                                    onmouseout="this.style.borderColor='#444'"
+                                    onclick="selectSize(this)">
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <button class="product-btn" style="width: 100%; margin-bottom: 15px;" onclick="addToCart(${product.id})">
+                            AÑADIR AL CARRITO
+                        </button>
+                        <button class="product-btn" style="width: 100%; background: transparent; border-color: #fff;" onclick="closeProductModal()">
+                            SEGUIR COMPRANDO
+                        </button>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid #333; padding-top: 30px;">
+                    <h4 style="font-family: 'Montserrat', sans-serif; margin-bottom: 15px; color: #fff;">Detalles del producto:</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <p style="color: #ccc; margin-bottom: 10px;"><strong>Material:</strong> ${product.material}</p>
+                            <p style="color: #ccc; margin-bottom: 10px;"><strong>Categoría:</strong> ${product.category}</p>
+                            <p style="color: #ccc; margin-bottom: 10px;"><strong>Color principal:</strong> ${product.color}</p>
+                        </div>
+                        <div>
+                            <p style="color: #ccc; margin-bottom: 10px;"><strong>Descuento:</strong> ${product.discount}</p>
+                            <p style="color: #ccc; margin-bottom: 10px;"><strong>Precio original:</strong> $${product.originalPrice}</p>
+                            <p style="color: #ccc; margin-bottom: 10px;"><strong>Precio con descuento:</strong> $${product.price}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('product-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Funciones auxiliares
+        function selectSize(button) {
+            // Quitar selección de todos los botones
+            document.querySelectorAll('button[onclick*="selectSize"]').forEach(btn => {
+                btn.style.backgroundColor = 'transparent';
+                btn.style.color = '#fff';
+                btn.style.borderColor = '#444';
+            });
+            
+            // Seleccionar el botón clickeado
+            button.style.backgroundColor = '#ff4444';
+            button.style.color = '#000';
+            button.style.borderColor = '#ff4444';
+        }
+
+        function addToCart(productId) {
+            const product = ofertasProducts.find(p => p.id == productId);
+            alert(`✅ "${product.name}" añadido al carrito\n💰 Precio: $${product.price} (Ahorras $${(product.originalPrice - product.price).toFixed(2)})`);
+            closeProductModal();
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Funcionalidad para el modal de contacto
+        const contactBtn = document.getElementById('contacto-btn');
+        const contactModal = document.getElementById('contact-modal');
+        const closeModal = document.getElementById('close-modal');
+        const closeProductModalBtn = document.getElementById('close-product-modal');
+
+        if (contactBtn) {
+            contactBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                contactModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        if (closeModal) {
+            closeModal.addEventListener('click', function() {
+                contactModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        }
+
+        if (closeProductModalBtn) {
+            closeProductModalBtn.addEventListener('click', function() {
+                closeProductModal();
+            });
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.addEventListener('click', function(e) {
+            if (e.target === contactModal) {
+                contactModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === document.getElementById('product-modal')) {
+                closeProductModal();
+            }
+        });
+
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+        });
+    </script>
+</body>
+</html>

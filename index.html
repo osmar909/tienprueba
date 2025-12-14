@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK STYLE - Nueva Colección</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        /* Header y Navegación */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            background-color: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            position: relative;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background-color: #fff;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 80%;
+        }
+
+        nav ul li a:hover {
+            color: #e6e6e6;
+        }
+
+        /* Sección principal con carrusel */
+        .hero {
+            position: relative;
+            height: 85vh;
+            overflow: hidden;
+            margin-bottom: 80px;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        /* CARRUSEL CON IMÁGENES LOCALES */
+        .slide1 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('carrusel.png');
+        }
+
+        .slide2 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('imagen4.jpg');
+        }
+
+        .slide3 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('imagen3.jpg');
+        }
+
+        .carousel-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 80%;
+            max-width: 900px;
+        }
+
+        .carousel-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            line-height: 1.2;
+        }
+
+        .carousel-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #e6e6e6;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        .carousel-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: #fff;
+            padding: 18px 45px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 2px;
+            border-radius: 0;
+            transition: all 0.4s ease;
+            border: 1px solid #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .carousel-btn:hover::before {
+            left: 0;
+        }
+
+        .carousel-btn:hover {
+            color: #000;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 18px;
+            z-index: 10;
+        }
+
+        .carousel-control {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .carousel-control.active {
+            background-color: #fff;
+            border-color: #fff;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-arrow:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        .carousel-arrow.prev {
+            left: 40px;
+        }
+
+        .carousel-arrow.next {
+            right: 40px;
+        }
+
+        /* Sección de productos */
+        .products-section {
+            padding: 0 60px 100px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 70px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 2px;
+            background-color: #fff;
+            margin: 20px auto;
+        }
+
+        /* Diseño de productos */
+        .products-container {
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            min-height: 400px;
+        }
+
+        .product-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .product-image-container {
+            flex: 1;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 1s ease;
+        }
+
+        .product-image-container:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .product-row.reverse .product-overlay {
+            background: linear-gradient(to left, rgba(0,0,0,0.8), transparent);
+        }
+
+        .product-image-container:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-overlay-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .product-info-container {
+            flex: 1;
+            padding: 30px 0;
+        }
+
+        .product-category {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .product-description {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .product-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        .product-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: #fff;
+            padding: 14px 35px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            border-radius: 0;
+            transition: all 0.3s;
+            border: 1px solid #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .product-btn:hover::before {
+            left: 0;
+        }
+
+        .product-btn:hover {
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 50px 60px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background-color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid #444;
+            font-size: 18px;
+        }
+
+        .social-icon:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        /* Modal para contacto */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #111;
+            padding: 50px;
+            border-radius: 0;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            border: 1px solid #333;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            color: #ccc;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 25px;
+            background-color: transparent;
+            border: 1px solid #444;
+            border-radius: 0;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .contact-form textarea {
+            height: 160px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 18px;
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .contact-form button:hover::before {
+            left: 0;
+        }
+
+        .contact-form button:hover {
+            color: #000;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .product-name {
+                font-size: 2.4rem;
+            }
+            
+            .carousel-content h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            header {
+                padding: 20px 40px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 25px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .products-section {
+                padding: 0 40px 80px;
+            }
+            
+            .product-row {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .product-row.reverse {
+                flex-direction: column;
+            }
+            
+            .product-image-container {
+                height: 400px;
+                width: 100%;
+            }
+            
+            .product-overlay {
+                background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carousel-content h1 {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .carousel-content p {
+                font-size: 1.1rem;
+            }
+            
+            .carousel-arrow {
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+            
+            .carousel-arrow.prev {
+                left: 20px;
+            }
+            
+            .carousel-arrow.next {
+                right: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .product-name {
+                font-size: 2rem;
+            }
+            
+            footer {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .carousel-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .carousel-btn, .product-btn {
+                padding: 15px 30px;
+            }
+            
+            header, .products-section, footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .product-name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <a href="#" class="logo">BLACK STYLE</a>
+        <nav>
+            <ul>
+                <li><a href="hoddie.html" id="hoodie-btn">HODDIE</a></li>
+                <li><a href="playera.html" id="playera-btn">PLAYERA</a></li>
+                <li><a href="pantalon.html" id="pans-btn">PANTALÓN</a></li>
+                <li><a href="#" id="contacto-btn">CONTACTO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección principal con carrusel -->
+    <section class="hero">
+        <div class="carousel">
+            <div class="carousel-slide slide1 active">
+                <div class="carousel-content">
+                    <h1>NUEVA COLECCIÓN</h1>
+                    <p>Descubre nuestra última colección de ropa urbana con estilo negro y diseños exclusivos, confeccionados con los materiales más selectos para ofrecerte calidad y elegancia.</p>
+              <a href="nueva.html" class="carousel-btn">VER MÁS</a>
+                </div>
+            </div>
+            <div class="carousel-slide slide2">
+                <div class="carousel-content">
+                    <h1>ROPA URBANA</h1>
+                    <p>Diseños contemporáneos que fusionan moda y funcionalidad, creados para aquellos que buscan expresar su individualidad a través de prendas sofisticadas.</p>
+                                 <a href="ofertas.html" class="carousel-btn">VER MÁS</a>
+
+                </div>
+            </div>
+            <div class="carousel-slide slide3">
+                <div class="carousel-content">
+                    <h1>OFERTAS EXCLUSIVAS</h1>
+                    <p>Aprovecha nuestras ofertas especiales en prendas seleccionadas. Envío gratuito en compras superiores a $500 y atención personalizada para cada cliente.</p>
+                  <a href="proximos.html" class="carousel-btn">VER MÁS</a>
+                </div>
+            </div>
+            
+            <!-- Controles del carrusel -->
+            <button class="carousel-arrow prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-arrow next"><i class="fas fa-chevron-right"></i></button>
+            
+            <div class="carousel-controls">
+                <div class="carousel-control active" data-slide="0"></div>
+                <div class="carousel-control" data-slide="1"></div>
+                <div class="carousel-control" data-slide="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de productos -->
+    <section class="products-section">
+        <h2 class="section-title">PRODUCTOS</h2>
+        
+        <div class="products-container">
+            <!-- Producto 1 -->
+            <div class="product-row">
+                <div class="product-image-container">
+                    <div class="product-image" style="background-image: url('sudadero.png');"></div>
+                    <div class="product-overlay">
+                        <div class="product-overlay-text">Exclusivo | Edición Limitada</div>
+                    </div>
+                </div>
+                <div class="product-info-container">
+                    <div class="product-category">Hoddie</div>
+                    <h3 class="product-name">Hoodie Elegante Negra</h3>
+                    <p class="product-description">Confeccionada en algodón premium egipcio de alta densidad, esta hoodie presenta un diseño minimalista con costuras contrastantes y capucha con ajuste de cuerdas metálicas. Perfecta para ocasiones casuales y eventos semiformales.</p>
+                    <div class="product-price">$89.99</div>
+                    <a href="hoddie.html" class="product-btn" id="hoodie-btn">VER MÁS</a>
+                </div>
+            </div>
+            
+            <!-- Producto 2 -->
+            <div class="product-row reverse">
+                <div class="product-image-container">
+                    <div class="product-image" style="background-image: url('playera.png');"></div>
+                    <div class="product-overlay">
+                        <div class="product-overlay-text">Clásico | Básico Esencial</div>
+                    </div>
+                </div>
+                <div class="product-info-container">
+                    <div class="product-category">Playera</div>
+                    <h3 class="product-name">Playera Clásica Minimal</h3>
+                    <p class="product-description">Fabricada en 100% algodón peinado de alta densidad, esta playera ofrece un corte clásico con acabados precisos. Su diseño atemporal la convierte en una pieza versátil para cualquier ocasión, desde el día a día hasta combinaciones más elaboradas.</p>
+                    <div class="product-price">$34.99</div>
+                    <a href="playera.html" class="product-btn" id="playera-btn">VER MÁS</a>
+                </div>
+            </div>
+            
+            <!-- Producto 3 -->
+            <div class="product-row">
+                <div class="product-image-container">
+                    <div class="product-image" style="background-image: url('pantalon.png');"></div>
+                    <div class="product-overlay">
+                        <div class="product-overlay-text">Funcional | Diseño Urbano</div>
+                    </div>
+                </div>
+                <div class="product-info-container">
+                    <div class="product-category">Pants</div>
+                    <h3 class="product-name">Pantalón Cargo Urbano</h3>
+                    <p class="product-description">Confeccionado en tejido técnico de alta resistencia con elasticidad integrada, este pantalón combina estilo y funcionalidad. Presenta múltiples bolsillos estratégicos y un corte moderno que se adapta a cualquier silueta.</p>
+                    <div class="product-price">$74.99</div>
+                    <a href="pantalon.html" class="product-btn" id="pantalon-btn">VER MÁS</a>
+                </div>
+            </div>
+            
+           
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="footer-title">RED SOCIAL</h3>
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/16kktMJXVQ/?mibextid=wwXIfr" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+           <a href="https://www.tiktok.com/@black_with_styles?is_from_webapp=1&sender_device=pc" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p class="copyright">© 2023 BLACK STYLE. TODOS LOS DERECHOS RESERVADOS.</p>
+    </footer>
+
+    <!-- Modal de Contacto -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal">&times;</button>
+            <h2 class="modal-title">CONTACTO</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="text" placeholder="Asunto" required>
+                <textarea placeholder="Su mensaje..." required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </div>
+
+   <script>
+   
+    // ============================================
+    // CARRUSEL COMPLETAMENTE FUNCIONAL
+    // ============================================
+    
+    // Obtener elementos del DOM
+    const slides = document.querySelectorAll('.carousel-slide');
+    const controls = document.querySelectorAll('.carousel-control');
+    const prevBtn = document.querySelector('.carousel-arrow.prev');
+    const nextBtn = document.querySelector('.carousel-arrow.next');
+    let currentSlide = 0;
+    let slideInterval;
+
+    // Función para mostrar una diapositiva específica
+    function showSlide(index) {
+        // Asegurarse de que el índice esté dentro del rango
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        
+        // Ocultar todas las diapositivas
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        
+        // Quitar clase active de todos los controles
+        controls.forEach(control => {
+            control.classList.remove('active');
+        });
+        
+        // Mostrar la diapositiva actual
+        slides[index].classList.add('active');
+        controls[index].classList.add('active');
+        currentSlide = index;
+    }
+
+    // Función para avanzar a la siguiente diapositiva
+    function nextSlide() {
+        let nextIndex = currentSlide + 1;
+        if (nextIndex >= slides.length) nextIndex = 0;
+        showSlide(nextIndex);
+    }
+
+    // Función para retroceder a la diapositiva anterior
+    function prevSlide() {
+        let prevIndex = currentSlide - 1;
+        if (prevIndex < 0) prevIndex = slides.length - 1;
+        showSlide(prevIndex);
+    }
+
+    // Función para iniciar el cambio automático de diapositivas
+    function startSlideInterval() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(nextSlide, 5000); // Cambiar cada 5 segundos
+    }
+
+    // Función para detener el cambio automático de diapositivas
+    function stopSlideInterval() {
+        clearInterval(slideInterval);
+    }
+
+    // Configurar eventos para los controles del carrusel
+    prevBtn.addEventListener('click', () => {
+        prevSlide();
+        startSlideInterval(); // Reiniciar intervalo después de interacción manual
+    });
+    
+    nextBtn.addEventListener('click', () => {
+        nextSlide();
+        startSlideInterval(); // Reiniciar intervalo después de interacción manual
+    });
+
+    // Configurar eventos para los indicadores del carrusel
+    controls.forEach((control, index) => {
+        control.addEventListener('click', () => {
+            showSlide(index);
+            startSlideInterval(); // Reiniciar intervalo después de interacción manual
+        });
+    });
+
+    // Iniciar el cambio automático de diapositivas al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+        // Asegurarse de que la primera diapositiva esté activa
+        showSlide(0);
+        startSlideInterval();
+        
+        // Pausar el carrusel cuando el mouse esté sobre él
+        const carousel = document.querySelector('.carousel');
+        if (carousel) {
+            carousel.addEventListener('mouseenter', stopSlideInterval);
+            carousel.addEventListener('mouseleave', startSlideInterval);
+        }
+    });
+
+    // ============================================
+    // FUNCIÓN PARA DESPLAZARSE A SECCIONES
+    // ============================================
+    
+    function scrollToSection(sectionNumber) {
+        // Las secciones empiezan en 0: 0=Hoodie, 1=Playera, 2=Pants
+        const sections = document.querySelectorAll('.product-row');
+        if (sections[sectionNumber]) {
+            sections[sectionNumber].scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Efecto visual en la sección
+            sections[sectionNumber].style.outline = '2px solid rgba(255, 255, 255, 0.3)';
+            setTimeout(() => {
+                sections[sectionNumber].style.outline = '';
+            }, 2000);
+        }
+    }
+
+    // ============================================
+    // FUNCIONALIDAD PARA LOS BOTONES DE NAVEGACIÓN
+    // ============================================
+    
+    // Usamos los primeros elementos con estos IDs (los del header)
+    document.querySelector('#hoodie-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        scrollToSection(0); // Hoodie es la primera sección (índice 0)
+    });
+
+    document.querySelector('#playera-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        scrollToSection(1); // Playera es la segunda sección (índice 1)
+    });
+
+    document.querySelector('#pans-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        scrollToSection(2); // Pants es la tercera sección (índice 2)
+    });
+
+    // ============================================
+    // FUNCIONALIDAD PARA EL MODAL DE CONTACTO
+    // ============================================
+    
+    const contactBtn = document.getElementById('contacto-btn');
+    const contactModal = document.getElementById('contact-modal');
+    const closeModal = document.getElementById('close-modal');
+
+    if (contactBtn) {
+        contactBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            contactModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    if (closeModal) {
+        closeModal.addEventListener('click', function() {
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+    }
+
+    // Cerrar modal al hacer clic fuera del contenido
+    window.addEventListener('click', function(e) {
+        if (e.target === contactModal) {
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    // ============================================
+    // FUNCIONALIDAD PARA EL FORMULARIO DE CONTACTO
+    // ============================================
+    
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener valores del formulario
+            const nombre = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Mostrar mensaje de confirmación
+            alert(`¡Gracias ${nombre}! Hemos recibido tu mensaje. Te contactaremos al correo ${email} en breve.`);
+            
+            // Cerrar modal
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Resetear formulario
+            this.reset();
+        });
+    }
+
+    // ============================================
+    // FUNCIONALIDAD ADICIONAL PARA MEJOR EXPERIENCIA
+    // ============================================
+    
+    // Añadir efecto hover a todos los botones
+    const allButtons = document.querySelectorAll('a, button');
+    allButtons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+            this.style.cursor = 'pointer';
+        });
+    });
+
+    // Smooth scroll para enlaces internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+
+    // Detectar tamaño de pantalla y ajustar comportamiento
+    function checkScreenSize() {
+        if (window.innerWidth <= 768) {
+            // Para móviles: reducir tiempo de intervalo del carrusel
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 4000);
+        } else {
+            // Para desktop: tiempo normal
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+    }
+
+    // Ejecutar al cargar y al cambiar tamaño de ventana
+    window.addEventListener('resize', checkScreenSize);
+    document.addEventListener('DOMContentLoaded', checkScreenSize);
+</script>

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK STYLE - Próximos Lanzamientos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        /* Header y Navegación */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            background-color: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            position: relative;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background-color: #fff;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 80%;
+        }
+
+        nav ul li a:hover {
+            color: #e6e6e6;
+        }
+
+        nav ul li a.active {
+            color: #4488ff;
+            font-weight: 600;
+        }
+
+        nav ul li a.active::before {
+            width: 80%;
+            background-color: #4488ff;
+        }
+
+        /* Sección Hero de Próximos Lanzamientos */
+        .proximos-hero {
+            position: relative;
+            height: 50vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .proximos-hero-content {
+            max-width: 800px;
+            padding: 0 30px;
+        }
+
+        .proximos-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            line-height: 1.2;
+            color: #4488ff;
+        }
+
+        .proximos-hero p {
+            font-size: 1.4rem;
+            color: #e6e6e6;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Sección de productos */
+        .proximos-section {
+            padding: 0 60px 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background-color: #4488ff;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #aaa;
+            max-width: 700px;
+            margin: 40px auto 0;
+            line-height: 1.8;
+        }
+
+        /* Contenedor de productos en grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta de producto */
+        .product-card {
+            background-color: #111;
+            border: 1px solid #222;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0.9;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #4488ff;
+            box-shadow: 0 15px 30px rgba(68, 136, 255, 0.1);
+            opacity: 1;
+        }
+
+        .product-image {
+            height: 400px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            filter: brightness(0.8);
+        }
+
+        .product-card:hover .product-image {
+            filter: brightness(1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #4488ff;
+            color: #fff;
+            padding: 8px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .quick-view-btn {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 15px 35px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-view-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .quick-view-btn:hover::before {
+            left: 0;
+        }
+
+        .quick-view-btn:hover {
+            color: #000;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-category {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .product-price-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .product-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #4488ff;
+        }
+
+        .product-btn {
+            display: inline-block;
+            width: 100%;
+            background-color: #222;
+            color: #888;
+            padding: 15px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            border-radius: 0;
+            border: 1px solid #444;
+            text-align: center;
+            cursor: not-allowed;
+        }
+
+        .product-btn:hover {
+            background-color: #222;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        /* Contador para próximos lanzamientos */
+        .countdown-container {
+            background-color: #111;
+            border: 1px solid #4488ff;
+            padding: 40px;
+            margin: 60px auto;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #4488ff;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+            color: #4488ff;
+        }
+
+        .countdown-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+        }
+
+        .notify-btn {
+            background-color: transparent;
+            color: #4488ff;
+            border: 1px solid #4488ff;
+            padding: 15px 40px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notify-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #4488ff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .notify-btn:hover::before {
+            left: 0;
+        }
+
+        .notify-btn:hover {
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 50px 60px;
+            text-align: center;
+            border-top: 1px solid #222;
+            margin-top: 100px;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background-color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid #444;
+            font-size: 18px;
+        }
+
+        .social-icon:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        /* Modal para productos */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #111;
+            padding: 50px;
+            border-radius: 0;
+            width: 90%;
+            max-width: 900px;
+            position: relative;
+            border: 1px solid #4488ff;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            z-index: 2;
+        }
+
+        .modal-close:hover {
+            color: #4488ff;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #4488ff;
+        }
+         .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #111;
+            padding: 50px;
+            border-radius: 0;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            border: 1px solid #333;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            color: #ccc;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 25px;
+            background-color: transparent;
+            border: 1px solid #444;
+            border-radius: 0;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .contact-form textarea {
+            height: 160px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 18px;
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .contact-form button:hover::before {
+            left: 0;
+        }
+
+        .contact-form button:hover {
+            color: #000;
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .proximos-hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            header {
+                padding: 20px 40px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 25px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .proximos-hero {
+                height: 40vh;
+            }
+            
+            .proximos-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .proximos-section {
+                padding: 0 40px 80px;
+            }
+            
+            .countdown {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .proximos-hero h1 {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .proximos-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            footer {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .proximos-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            header, .proximos-section, footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <a href="index.html" class="logo">BLACK STYLE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="ofertas.html">OFERTAS</a></li>
+                <li><a href="nueva.html">NUEVAS</a></li>
+                <li><a href="proximos.html" class="active">PRÓXIMOS</a></li>
+                <li><a href="#" id="contacto-btn">CONTACTO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección Hero de Próximos Lanzamientos -->
+    <section class="proximos-hero">
+        <div class="proximos-hero-content">
+            <h1>PRÓXIMOS LANZAMIENTOS</h1>
+            <p>Sé el primero en conocer nuestras próximas colecciones exclusivas que están por llegar.</p>
+        </div>
+    </section>
+
+    <!-- Sección de productos próximos -->
+    <section class="proximos-section">
+        <div class="section-header">
+            <h2 class="section-title">PRÓXIMAMENTE</h2>
+            <p class="section-subtitle">Descubre los productos que pronto estarán disponibles. Prepárate para nuestra próxima colección.</p>
+        </div>
+        
+        <!-- Contenedor de productos -->
+        <div class="products-grid" id="products-container">
+            <!-- Los productos se cargarán dinámicamente -->
+        </div>
+
+        <!-- Contador para próximos lanzamientos -->
+        <div class="countdown-container">
+            <h3 class="countdown-title">PRÓXIMO LANZAMIENTO</h3>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">30</span>
+                    <span class="countdown-label">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">12</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">45</span>
+                    <span class="countdown-label">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">30</span>
+                    <span class="countdown-label">Segundos</span>
+                </div>
+            </div>
+            <p style="color: #aaa; font-size: 1.1rem; margin-bottom: 30px;">La colección "Neon Future" estará disponible pronto</p>
+            <button class="notify-btn" onclick="notifyMe()">NOTIFICARME CUANDO ESTÉ DISPONIBLE</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="footer-title">RED SOCIAL</h3>
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/16kktMJXVQ/?mibextid=wwXIfr" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.tiktok.com/@black_with_styles?is_from_webapp=1&sender_device=pc" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p class="copyright">© 2023 BLACK STYLE. TODOS LOS DERECHOS RESERVADOS.</p>
+    </footer>
+
+    <!-- Modal de producto -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-product-modal">&times;</button>
+            <div id="modal-product-content">
+                <!-- Contenido dinámico del producto -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Contacto -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal">&times;</button>
+            <h2 class="modal-title">CONTACTO</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="text" placeholder="Asunto" required>
+                <textarea placeholder="Su mensaje..." required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Datos de productos próximos
+        const proximosProducts = [
+            {
+                id: 1,
+                name: "Hoodie Neon Future",
+                category: "Hoddie",
+                description: "Próxima hoodie con detalles reflectantes y tecnología térmica avanzada. Disponible en Diciembre 2023.",
+                price: 149.99,
+                originalPrice: null,
+                discount: null,
+                badge: "PRÓXIMO",
+                image: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Negro con detalles neon",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                material: "Algodón técnico con fibras reflectantes",
+                releaseDate: "Diciembre 2023",
+                features: ["Tecnología térmica", "Detalles reflectantes", "Material inteligente"]
+            },
+            {
+                id: 2,
+                name: "Playera Smart Fiber",
+                category: "Playera",
+                description: "Próxima playera con fibra inteligente que regula temperatura automáticamente. Lanzamiento en Enero 2024.",
+                price: 69.99,
+                originalPrice: null,
+                discount: null,
+                badge: "PRÓXIMO",
+                image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Negro inteligente",
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                material: "Fibra inteligente con nanotecnología",
+                releaseDate: "Enero 2024",
+                features: ["Regulación de temperatura", "Nanotecnología", "Antibacteriano"]
+            },
+            {
+                id: 3,
+                name: "Pantalón 4D Flex",
+                category: "Pants",
+                description: "Próximo pantalón con tecnología 4D flex para máximo movimiento y comodidad. Disponible próximamente.",
+                price: 129.99,
+                originalPrice: null,
+                discount: null,
+                badge: "PRÓXIMO",
+                image: "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Negro técnico",
+                sizes: ["28", "30", "32", "34", "36", "38"],
+                material: "Tejido 4D flex con elastano avanzado",
+                releaseDate: "Noviembre 2023",
+                features: ["Tecnología 4D flex", "Máxima movilidad", "Resistente al agua"]
+            },
+            {
+                id: 4,
+                name: "Chamarra Cyberpunk",
+                category: "Chamarra",
+                description: "Próxima chamarra con diseño cyberpunk, LEDs integrados y materiales futuristas. Edición limitada.",
+                price: 299.99,
+                originalPrice: null,
+                discount: null,
+                badge: "PRÓXIMO",
+                image: "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Negro con LEDs",
+                sizes: ["S", "M", "L", "XL"],
+                material: "Cuero sintético avanzado con circuitos LED",
+                releaseDate: "Febrero 2024",
+                features: ["LEDs integrados", "Carga USB", "Material auto-limpiante"]
+            },
+            {
+                id: 5,
+                name: "Sudadera Holográfica",
+                category: "Hoddie",
+                description: "Próxima sudadera con efectos holográficos que cambian con la luz. Tecnología patentada.",
+                price: 179.99,
+                originalPrice: null,
+                discount: null,
+                badge: "PRÓXIMO",
+                image: "https://images.unsplash.com/photo-1578762413100-d1d5b06d1564?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Efecto holográfico",
+                sizes: ["S", "M", "L", "XL"],
+                material: "Material holográfico patentado",
+                releaseDate: "Marzo 2024",
+                features: ["Efecto holográfico", "Cambia con la luz", "Tecnología exclusiva"]
+            },
+            {
+                id: 6,
+                name: "Jeans Tech Denim",
+                category: "Pants",
+                description: "Próximos jeans con tecnología de denim inteligente y conectividad móvil. Innovación en denim.",
+                price: 159.99,
+                originalPrice: null,
+                discount: null,
+                badge: "PRÓXIMO",
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                color: "Denim tech negro",
+                sizes: ["28", "30", "32", "34", "36"],
+                material: "Denim inteligente con sensores",
+                releaseDate: "Diciembre 2023",
+                features: ["Conectividad móvil", "Sensores integrados", "Denim inteligente"]
+            }
+        ];
+
+        // Cargar productos en el grid
+        function loadProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            proximosProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                container.innerHTML += productCard;
+            });
+
+            // Agregar eventos a los botones
+            document.querySelectorAll('.quick-view-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productId = this.getAttribute('data-product-id');
+                    showProductModal(productId);
+                });
+            });
+        }
+
+        // Crear tarjeta de producto
+        function createProductCard(product) {
+            return `
+                <div class="product-card" data-product-id="${product.id}">
+                    <div class="product-image" style="background-image: url('${product.image}')">
+                        <div class="product-badge">${product.badge}</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn" data-product-id="${product.id}">VER DETALLES</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price-container">
+                            <span class="product-price">$${product.price}</span>
+                        </div>
+                        <button class="product-btn" data-product-id="${product.id}">
+                            PRÓXIMAMENTE
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Mostrar modal de producto
+        function showProductModal(productId) {
+            const product = proximosProducts.find(p => p.id == productId);
+            
+            if (!product) return;
+
+            const modalContent = document.getElementById('modal-product-content');
+            
+            modalContent.innerHTML = `
+                <h2 class="modal-title">${product.name}</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                    <div style="height: 400px; background-image: url('${product.image}'); background-size: cover; background-position: center; border: 1px solid #333; filter: brightness(0.9);"></div>
+                    <div>
+                        <div style="margin-bottom: 20px;">
+                            <span class="product-badge" style="position: relative; top: 0; right: 0;">${product.badge}</span>
+                        </div>
+                        <div style="margin-bottom: 20px; padding: 15px; background: rgba(68, 136, 255, 0.1); border-left: 3px solid #4488ff;">
+                            <p style="margin: 0; color: #4488ff;">⏳ Disponible: ${product.releaseDate}</p>
+                        </div>
+                        <p style="font-size: 1.2rem; margin-bottom: 20px; line-height: 1.6; color: #ccc;">${product.description}</p>
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <span style="font-size: 2rem; font-weight: 700; color: #4488ff;">$${product.price}</span>
+                            <span style="color: #4488ff; font-weight: 600;">Precio estimado</span>
+                        </div>
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-family: 'Montserrat', sans-serif; margin-bottom: 10px; color: #fff;">Características:</h4>
+                            <ul style="color: #ccc; padding-left: 20px;">
+                                ${product.features.map(feature => `<li style="margin-bottom: 5px;">${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-family: 'Montserrat', sans-serif; margin-bottom: 10px; color: #fff;">Detalles:</h4>
+                            <p style="color: #ccc; margin-bottom: 5px;"><strong>Material:</strong> ${product.material}</p>
+                            <p style="color: #ccc; margin-bottom: 5px;"><strong>Color:</strong> ${product.color}</p>
+                            <p style="color: #ccc; margin-bottom: 5px;"><strong>Lanzamiento:</strong> ${product.releaseDate}</p>
+                        </div>
+                        <button class="notify-btn" style="width: 100%; margin-bottom: 15px;" onclick="notifyAboutProduct(${product.id})">
+                            NOTIFICARME CUANDO ESTÉ DISPONIBLE
+                        </button>
+                        <button class="notify-btn" style="width: 100%; background: transparent; border-color: #fff; color: #fff;" onclick="closeProductModal()">
+                            CERRAR
+                        </button>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid #333; padding-top: 30px;">
+                    <h4 style="font-family: 'Montserrat', sans-serif; margin-bottom: 15px; color: #fff;">Información importante:</h4>
+                    <div style="background: rgba(68, 136, 255, 0.05); padding: 20px; border: 1px solid rgba(68, 136, 255, 0.2);">
+                        <p style="color: #ccc; margin-bottom: 10px;">⚠️ Este producto aún no está disponible para la venta.</p>
+                        <p style="color: #ccc; margin-bottom: 10px;">📅 Fecha estimada de lanzamiento: ${product.releaseDate}</p>
+                        <p style="color: #ccc;">🔔 Puedes registrarte para recibir una notificación cuando este producto esté disponible.</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('product-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Funciones auxiliares
+        function notifyMe() {
+            const email = prompt("Por favor, ingresa tu correo electrónico para recibir notificaciones sobre el próximo lanzamiento:");
+            if (email) {
+                alert(`¡Gracias! Te notificaremos a ${email} cuando la colección "Neon Future" esté disponible.`);
+            }
+        }
+
+        function notifyAboutProduct(productId) {
+            const product = proximosProducts.find(p => p.id == productId);
+            const email = prompt(`Ingresa tu correo para recibir notificaciones sobre "${product.name}":`);
+            if (email) {
+                alert(`✅ Te notificaremos a ${email} cuando "${product.name}" esté disponible en ${product.releaseDate}.`);
+                closeProductModal();
+            }
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Actualizar contador
+        function updateCountdown() {
+            const countDownDate = new Date();
+            countDownDate.setDate(countDownDate.getDate() + 30); // 30 días desde ahora
+            
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+        }
+
+        // Funcionalidad para el modal de contacto
+        const contactBtn = document.getElementById('contacto-btn');
+        const contactModal = document.getElementById('contact-modal');
+        const closeModal = document.getElementById('close-modal');
+        const closeProductModalBtn = document.getElementById('close-product-modal');
+
+        if (contactBtn) {
+            contactBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                contactModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        if (closeModal) {
+            closeModal.addEventListener('click', function() {
+                contactModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        }
+
+        if (closeProductModalBtn) {
+            closeProductModalBtn.addEventListener('click', function() {
+                closeProductModal();
+            });
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.addEventListener('click', function(e) {
+            if (e.target === contactModal) {
+                contactModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === document.getElementById('product-modal')) {
+                closeProductModal();
+            }
+        });
+
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            updateCountdown();
+            
+            // Actualizar contador cada segundo
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
